@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<response><status><code>200</code><text>ok</text></status><data><texto>
+<bloque id="a1" tipo="precepto" titulo="Artículo 1">
+        <version id_norma="BOE-A-2015-10565" fecha_publicacion="20151002" fecha_vigencia="20161002">
+          <p class="articulo">Artículo 1. Objeto de la Ley.</p>
+          <p class="parrafo">1. La presente Ley tiene por objeto regular los requisitos de validez y eficacia de los actos administrativos, el procedimiento administrativo común a todas las Administraciones Públicas, incluyendo el sancionador y el de reclamación de responsabilidad de las Administraciones Públicas, así como los principios a los que se ha de ajustar el ejercicio de la iniciativa legislativa y la potestad reglamentaria.</p>
+          <p class="parrafo">2. Solo mediante ley, cuando resulte eficaz, proporcionado y necesario para la consecución de los fines propios del procedimiento, y de manera motivada, podrán incluirse trámites adicionales o distintos a los contemplados en esta Ley. Reglamentariamente podrán establecerse especialidades del procedimiento referidas a los órganos competentes, plazos propios del concreto procedimiento por razón de la materia, formas de iniciación y terminación, publicación e informes a recabar.</p>
+        </version>
+      </bloque>
+<bloque id="a24" tipo="precepto" titulo="Artículo 24">
+        <version id_norma="BOE-A-2015-10565" fecha_publicacion="20151002" fecha_vigencia="20161002">
+          <p class="articulo">Artículo 24. Silencio administrativo en procedimientos iniciados a solicitud del interesado.</p>
+          <p class="parrafo">1. En los procedimientos iniciados a solicitud del interesado, sin perjuicio de la resolución que la Administración debe dictar en la forma prevista en el apartado 3 de este artículo, el vencimiento del plazo máximo sin haberse notificado resolución expresa, legitima al interesado o interesados para entenderla estimada por silencio administrativo, excepto en los supuestos en los que una norma con rango de ley o una norma de Derecho de la Unión Europea o de Derecho internacional aplicable en España establezcan lo contrario. Cuando el procedimiento tenga por objeto el acceso a actividades o su ejercicio, la ley que disponga el carácter desestimatorio del silencio deberá fundarse en la concurrencia de razones imperiosas de interés general.</p>
+          <p class="parrafo">El silencio tendrá efecto desestimatorio en los procedimientos relativos al ejercicio del derecho de petición, a que se refiere el artículo 29 de la Constitución, aquellos cuya estimación tuviera como consecuencia que se transfirieran al solicitante o a terceros facultades relativas al dominio público o al servicio público, impliquen el ejercicio de actividades que puedan dañar el medio ambiente y en los procedimientos de responsabilidad patrimonial de las Administraciones Públicas.</p>
+          <p class="parrafo">El sentido del silencio también será desestimatorio en los procedimientos de impugnación de actos y disposiciones y en los de revisión de oficio iniciados a solicitud de los interesados. No obstante, cuando el recurso de alzada se haya interpuesto contra la desestimación por silencio administrativo de una solicitud por el transcurso del plazo, se entenderá estimado el mismo si, llegado el plazo de resolución, el órgano administrativo competente no dictase y notificase resolución expresa, siempre que no se refiera a las materias enumeradas en el párrafo anterior de este apartado.</p>
+          <p class="parrafo">2. La estimación por silencio administrativo tiene a todos los efectos la consideración de acto administrativo finalizador del procedimiento. La desestimación por silencio administrativo tiene los solos efectos de permitir a los interesados la interposición del recurso administrativo o contencioso-administrativo que resulte procedente.</p>
+          <p class="parrafo">3. La obligación de dictar resolución expresa a que se refiere el apartado primero del artículo 21 se sujetará al siguiente régimen:</p>
+          <p class="parrafo_2">a) En los casos de estimación por silencio administrativo, la resolución expresa posterior a la producción del acto sólo podrá dictarse de ser confirmatoria del mismo.</p>
+          <p class="parrafo">b) En los casos de desestimación por silencio administrativo, la resolución expresa posterior al vencimiento del plazo se adoptará por la Administración sin vinculación alguna al sentido del silencio.</p>
+          <p class="parrafo_2">4. Los actos administrativos producidos por silencio administrativo se podrán hacer valer tanto ante la Administración como ante cualquier persona física o jurídica, pública o privada. Los mismos producen efectos desde el vencimiento del plazo máximo en el que debe dictarse y notificarse la resolución expresa sin que la misma se haya expedido, y su existencia puede ser acreditada por cualquier medio de prueba admitido en Derecho, incluido el certificado acreditativo del silencio producido. Este certificado se expedirá de oficio por el órgano competente para resolver en el plazo de quince días desde que expire el plazo máximo para resolver el procedimiento. Sin perjuicio de lo anterior, el interesado podrá pedirlo en cualquier momento, computándose el plazo indicado anteriormente desde el día siguiente a aquél en que la petición tuviese entrada en el registro electrónico de la Administración u Organismo competente para resolver.</p>
+        </version>
+      </bloque>
+<bloque id="a99" tipo="precepto" titulo="Artículo 99">
+        <version id_norma="BOE-A-2015-10565" fecha_publicacion="20151002" fecha_vigencia="20161002">
+          <p class="articulo">Artículo 99. Versión antigua.</p>
+          <p class="parrafo">Texto antiguo que ya no está vigente y no debe aparecer en el pack final de ninguna manera.</p>
+        </version>
+        <version id_norma="BOE-A-2015-10565" fecha_publicacion="20201010" fecha_vigencia="20201011">
+          <p class="articulo">Artículo 99. Versión vigente.</p>
+          <p class="parrafo">1. Texto vigente con &quot;comillas&quot; y &amp; entidades.</p>
+          <blockquote class="noDesde20201011">
+            <p class="parrafo">Téngase en cuenta que esta última actualización entra en vigor el 11 de octubre de 2020.</p>
+            <p class="cita_con_pleca">Redacción anterior:</p>
+            <p class="parrafo">"1. Texto antiguo entre comillas."</p>
+          </blockquote>
+          <p class="nota_pie">Se modifica por la Ley X.</p>
+        </version>
+      </bloque>
+<bloque id="a100" tipo="precepto" titulo="Artículo 100"><version id_norma="X" fecha_publicacion="20151002" fecha_vigencia="20161002"><p class="articulo">Artículo 100. (Derogado)</p></version></bloque>
+</texto></data></response>

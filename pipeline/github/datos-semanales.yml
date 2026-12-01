@@ -1,0 +1,105 @@
+# OpoEduc · búsqueda SEMANAL de convocatorias y publicación de los packs en GitHub Pages (el propietario la pidió semanal, 1-dic-2026).
+# Plantilla para el repositorio PÚBLICO de datos (se copia a .github/workflows/ de ese repositorio).
+#
+# - Cada lunes por la mañana, después de que salga el BOE: busca convocatorias y trámites nuevos, rehace los packs y los publica.
+# - Sin claves de IA funciona igual (convocatorias, temarios y leyes no usan IA); solo no se crean preguntas nuevas.
+#   Las preguntas se generan "despacio y gratis": como mucho MAX_LLM_CALLS llamadas por ejecución con capas gratuitas.
+# - Las claves (GROQ_API_KEY, OPENROUTER_API_KEY) van SOLO como "secrets" del repositorio; nunca en el código.
+# - Seguridad (auditoría 1-dic-2026, M-4): cada trabajo tiene SOLO los permisos que necesita; las acciones van fijadas
+#   por su commit (no por una etiqueta que se pueda mover) y el token para subir cambios solo existe en el paso que sube.
+# - Lo publicado (packs/) no se guarda en el historial de git: va a GitHub Pages en cada ejecución.
+#   Lo que sí se guarda en git es el banco de preguntas verificadas (pipeline/datos/) y la caché de la IA, para no perderlas nunca:
+#   cada semana se añaden unas pocas y nunca se vuelven a pagar.
+# - GitHub borra la caché que no se usa en 7 días: si falta, se recupera lo PUBLICADO en GitHub Pages (manifest y packs, con su huella)
+#   para que el pack común de leyes no cambie de versión si ninguna ley ha cambiado (los usuarios no lo vuelven a descargar).
+name: Datos semanales
+
+on:
+  schedule:
+    - cron: '20 7 * * 1'     # lunes 07:20 UTC = 08:20 en invierno y 09:20 en verano (hora de España), después del BOE del lunes
+  workflow_dispatch: {}      # botón «Run workflow» para lanzarlo a mano
+
+permissions: {}              # nada por defecto: cada trabajo pide lo suyo
+
+concurrency:
+  group: datos-semanales
+  cancel-in-progress: false
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write        # solo para guardar el banco de preguntas y la caché de la IA en el propio repositorio
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false   # el token no se queda en .git/config mientras se procesan datos de fuera
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      # Descargas del BOE/BOIB, estado de las etapas y packs anteriores (para no republicar las leyes si no cambian).
+      # Si GitHub borra esta caché, la siguiente ejecución lo vuelve a descargar todo (más lenta, mismo resultado).
+      - name: Recuperar caché del pipeline
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            pipeline/cache/http
+            pipeline/work
+            packs
+          key: pipeline-${{ github.run_id }}
+          restore-keys: pipeline-
+
+      - name: Recuperar lo publicado si la caché se ha borrado
+        env:
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: node pipeline/github/recuperar-publicado.mjs "$PAGES_URL"
+
+      - name: Buscar convocatorias y rehacer los packs
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MAX_LLM_CALLS: ${{ vars.MAX_LLM_CALLS || '60' }}
+          COMUNIDADES: ${{ vars.COMUNIDADES || 'illes-balears' }}
+        run: |
+          set -e
+          for c in $COMUNIDADES; do
+            echo "== $c"
+            node pipeline/build.mjs --ccaa "$c" --max-llm-calls "$MAX_LLM_CALLS"
+          done
+          node pipeline/validate.mjs packs/manifest.json
+
+      - name: Guardar el banco de preguntas verificadas y la caché de la IA en el repositorio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "opoeduc-datos[bot]"
+          git config user.email "opoeduc-datos-bot@users.noreply.github.com"
+          git add pipeline/datos pipeline/cache/llm
+          if git diff --cached --quiet; then echo "Sin preguntas nuevas"; else
+            git commit -m "Preguntas del $(date -u +%F)"
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Preparar la web de datos
+        run: node pipeline/preparar-web.mjs _site --podar
+
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: _site
+
+  publicar:
+    needs: datos
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write           # publicar en GitHub Pages
+      id-token: write        # que GitHub compruebe que la publicación sale de este flujo
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

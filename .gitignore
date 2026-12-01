@@ -1,0 +1,9 @@
+.env
+.env.*
+node_modules/
+.DS_Store
+pipeline/cache/http/
+pipeline/work/
+pipeline/logs/
+packs/
+_site/

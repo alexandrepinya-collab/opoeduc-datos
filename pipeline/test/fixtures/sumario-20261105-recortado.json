@@ -1,0 +1,335 @@
+{
+ "status": {
+  "code": "200",
+  "text": "ok"
+ },
+ "data": {
+  "sumario": {
+   "metadatos": {
+    "publicacion": "BOE",
+    "fecha_publicacion": "20261105"
+   },
+   "diario": [
+    {
+     "numero": "276",
+     "sumario_diario": {
+      "identificador": "BOE-S-2026-276",
+      "url_pdf": {
+       "szBytes": "413889",
+       "szKBytes": "404",
+       "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-S-2026-276.pdf"
+      }
+     },
+     "seccion": [
+      {
+       "codigo": "2B",
+       "nombre": "II. Autoridades y personal. - B. Oposiciones y concursos",
+       "departamento": [
+        {
+         "codigo": "9585",
+         "nombre": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
+         "epigrafe": [
+          {
+           "nombre": "Cuerpo de Tramitación Procesal y Administrativa de la Administración de Justicia",
+           "item": [
+            {
+             "identificador": "BOE-A-2026-23195",
+             "control": "2026/17238",
+             "titulo": "Orden PJC/1164/2026, de 22 de octubre, por la que se modifica la Orden PJC/1329/2025, de 5 de noviembre, en relación a la publicación de la relación de aspirantes que por el ámbito de Andalucía han superado el proceso selectivo extraordinario para acceso, por el sistema general de acceso libre, por el sistema de concurso, al Cuerpo de Tramitación Procesal y Administrativa de la Administración de Justicia, convocado por Orden JUS/1288/2022, de 22 de diciembre.",
+             "url_pdf": {
+              "szBytes": "206187",
+              "szKBytes": "201",
+              "pagina_inicial": "148353",
+              "pagina_final": "148354",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23195.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23195",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23195"
+            }
+           ]
+          },
+          {
+           "nombre": "Personal laboral",
+           "item": [
+            {
+             "identificador": "BOE-A-2026-23196",
+             "control": "2026/17179",
+             "titulo": "Resolución de 28 de octubre de 2026, de la Dirección de la Agencia Estatal Boletín Oficial del Estado, por la que se convoca proceso selectivo para la provisión, por el sistema general de acceso libre, de plazas de Oficial/Oficiala Tercera de Oficios Auxiliares en la Secretaría General.",
+             "url_pdf": {
+              "szBytes": "256586",
+              "szKBytes": "251",
+              "pagina_inicial": "148355",
+              "pagina_final": "148365",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23196.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23196",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23196"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "codigo": "9593",
+         "nombre": "MINISTERIO DE POLÍTICA TERRITORIAL Y MEMORIA DEMOCRÁTICA",
+         "epigrafe": [
+          {
+           "nombre": "Personal laboral",
+           "item": [
+            {
+             "identificador": "BOE-A-2026-23198",
+             "control": "2026/17111",
+             "titulo": "Resolución de 28 de octubre de 2026, de la Subsecretaría, por la que se aprueba la relación definitiva de personas admitidas y excluidas del proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, como personal laboral fijo, en los grupos profesionales M3, M2, M1, E2 y E1, sujetos al IV Convenio colectivo único para el personal laboral de la Administración General del Estado, convocado por Resolución de 6 de julio de 2026.",
+             "url_pdf": {
+              "szBytes": "1224589",
+              "szKBytes": "1196",
+              "pagina_inicial": "148370",
+              "pagina_final": "148404",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23198.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23198",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23198"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "codigo": "9575",
+         "nombre": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
+         "epigrafe": [
+          {
+           "nombre": "Procedimientos de libre designación",
+           "item": [
+            {
+             "identificador": "BOE-A-2026-23199",
+             "control": "2026/17112",
+             "titulo": "Resolución de 19 de octubre de 2026, de la Subsecretaría, por la que se convoca la provisión de puestos de trabajo por el sistema de libre designación.",
+             "url_pdf": {
+              "szBytes": "254621",
+              "szKBytes": "249",
+              "pagina_inicial": "148405",
+              "pagina_final": "148410",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23199.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23199",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23199"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "codigo": "4110",
+         "nombre": "MINISTERIO DE CULTURA",
+         "epigrafe": [
+          {
+           "nombre": "Procedimientos de libre designación",
+           "item": [
+            {
+             "identificador": "BOE-A-2026-23200",
+             "control": "2026/17115",
+             "titulo": "Resolución de 27 de octubre de 2026, de la Subsecretaría, por la que se convoca la provisión de puesto de trabajo por el sistema de libre designación.",
+             "url_pdf": {
+              "szBytes": "262631",
+              "szKBytes": "256",
+              "pagina_inicial": "148411",
+              "pagina_final": "148414",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23200.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23200",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23200"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "codigo": "9565",
+         "nombre": "MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES",
+         "epigrafe": [
+          {
+           "nombre": "Personal funcionario. Concursos",
+           "item": [
+            {
+             "identificador": "BOE-A-2026-23201",
+             "control": "2026/16983",
+             "titulo": "Resolución de 26 de octubre de 2026, de la Presidencia de la Agencia Estatal Consejo Superior de Investigaciones Científicas, M.P., por la que se convoca concurso específico para la provisión de puestos de trabajo.",
+             "url_pdf": {
+              "szBytes": "3245548",
+              "szKBytes": "3169",
+              "pagina_inicial": "148415",
+              "pagina_final": "148596",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23201.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23201",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23201"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "codigo": "8010",
+         "nombre": "COMUNIDAD AUTÓNOMA DE ANDALUCÍA",
+         "epigrafe": [
+          {
+           "nombre": "Cuerpo de Tramitación Procesal y Administrativa de la Administración de Justicia",
+           "item": [
+            {
+             "identificador": "BOE-A-2026-23202",
+             "control": "2026/17286",
+             "titulo": "Resolución de 22 de octubre de 2026, de la Dirección General de Infraestructuras Judiciales y Recursos Humanos, de la Consejería de Turismo, Justicia, Desregulación y Administración Local, por la que se publica la relación de plazas correspondientes al ámbito de Andalucía que se ofrecen a las personas aprobadas en el proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de Tramitación Procesal y Administrativa de la Administración de Justicia, convocado por Orden JUS/1288/2022, de 22 de diciembre.",
+             "url_pdf": {
+              "szBytes": "348291",
+              "szKBytes": "340",
+              "pagina_inicial": "148597",
+              "pagina_final": "148604",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23202.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23202",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23202"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "codigo": "9525",
+         "nombre": "ADMINISTRACIÓN LOCAL",
+         "epigrafe": [
+          {
+           "nombre": "Personal funcionario",
+           "item": [
+            {
+             "identificador": "BOE-A-2026-23203",
+             "control": "2026/105983",
+             "titulo": "Resolución de 30 de octubre de 2026, del Ayuntamiento de L'Eliana (Valencia/València), referente a la convocatoria para proveer puesto de trabajo por el sistema de concurso.",
+             "url_pdf": {
+              "szBytes": "191323",
+              "szKBytes": "187",
+              "pagina_inicial": "148605",
+              "pagina_final": "148605",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23203.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23203",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23203"
+            }
+           ]
+          },
+          {
+           "nombre": "Personal funcionario y laboral",
+           "item": [
+            {
+             "identificador": "BOE-A-2026-23204",
+             "control": "2026/106006",
+             "titulo": "Resolución de 29 de octubre de 2026, del Ayuntamiento de Dénia (Alicante/Alacant), referente a la convocatoria para proveer una plaza.",
+             "url_pdf": {
+              "szBytes": "190633",
+              "szKBytes": "186",
+              "pagina_inicial": "148606",
+              "pagina_final": "148606",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23204.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23204",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23204"
+            },
+            {
+             "identificador": "BOE-A-2026-23205",
+             "control": "2026/105998",
+             "titulo": "Resolución de 30 de octubre de 2026, del Ayuntamiento de Albuixech (Valencia/València), referente a la convocatoria para proveer una plaza.",
+             "url_pdf": {
+              "szBytes": "191323",
+              "szKBytes": "187",
+              "pagina_inicial": "148607",
+              "pagina_final": "148607",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23205.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23205",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23205"
+            },
+            {
+             "identificador": "BOE-A-2026-23206",
+             "control": "2026/105999",
+             "titulo": "Resolución de 30 de octubre de 2026, del Ayuntamiento de Bembibre (León), referente a la convocatoria para proveer una plaza.",
+             "url_pdf": {
+              "szBytes": "190229",
+              "szKBytes": "186",
+              "pagina_inicial": "148608",
+              "pagina_final": "148608",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23206.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23206",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23206"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "codigo": "3",
+       "nombre": "III. Otras disposiciones",
+       "departamento": [
+        {
+         "codigo": "9585",
+         "nombre": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
+         "epigrafe": [
+          {
+           "nombre": "Recursos",
+           "item": [
+            {
+             "identificador": "BOE-A-2026-23216",
+             "control": "2026/16993",
+             "titulo": "Resolución de 21 de julio de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la calificación del registrador de la propiedad de Solsona, por la que se suspende la inscripción de una escritura de préstamo hipotecario por razón de entender que el crédito garantizado con la hipoteca está sujeto a la Ley 5/2019, de 15 de marzo, reguladora de los contratos de crédito inmobiliario.",
+             "url_pdf": {
+              "szBytes": "240031",
+              "szKBytes": "234",
+              "pagina_inicial": "148618",
+              "pagina_final": "148626",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23216.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23216",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23216"
+            },
+            {
+             "identificador": "BOE-A-2026-23217",
+             "control": "2026/16994",
+             "titulo": "Resolución de 21 de julio de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la certificación emitida por la registradora de la propiedad de Majadahonda n.º 1, sin expresión del precio.",
+             "url_pdf": {
+              "szBytes": "217443",
+              "szKBytes": "212",
+              "pagina_inicial": "148627",
+              "pagina_final": "148630",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23217.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23217",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23217"
+            },
+            {
+             "identificador": "BOE-A-2026-23218",
+             "control": "2026/16995",
+             "titulo": "Resolución de 21 de julio de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la nota de calificación del registrador de la propiedad de Motilla del Palancar, por la que se suspende la inscripción de una servidumbre de paso.",
+             "url_pdf": {
+              "szBytes": "233701",
+              "szKBytes": "228",
+              "pagina_inicial": "148631",
+              "pagina_final": "148638",
+              "texto": "https://www.boe.es/boe/dias/2026/11/05/pdfs/BOE-A-2026-23218.pdf"
+             },
+             "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23218",
+             "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-23218"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
