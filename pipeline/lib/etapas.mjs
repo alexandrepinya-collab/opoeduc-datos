@@ -11,7 +11,7 @@ import { extraerFormatoExamen } from './examen.mjs';
 import * as SEG from './seguimiento.mjs';
 import { extraerRequisitos, completarRequisitos } from './requisitos.mjs';
 import { CATALOGO_LEYES, cargarLey, leyIdDe, leyPorBoeId, compactarEstructura } from './leyes.mjs';
-import { generarPreguntas, seleccionarArticulos, repartirPosiciones } from './preguntas.mjs';
+import { generarPreguntas, seleccionarArticulos, repartirPosiciones, citaOtraLey } from './preguntas.mjs';
 import { ccaaPorId } from './ccaa.mjs';
 import { areasUsadas } from './pack.mjs';
 import { MAX_PACK_BYTES, LEYES_COMUNES_ID } from '../validate.mjs';
@@ -547,6 +547,7 @@ export function actualizarBanco({ previas = [], nuevas = [], textoDe = new Map()
     const t = textoDe.get(q0.fuente.leyId);
     const huella = t ? sha1(t) : null;
     if (huella && q0.textoSha && q0.textoSha !== huella) { obsoletas.push(q0.id); continue; }
+    if (citaOtraLey({ enunciado: q0.enunciado, ley: q0.fuente.ley, articulo: q0.fuente.articulo })) { obsoletas.push(q0.id); continue; }
     m.set(q0.id, huella && !q0.textoSha ? { ...q0, textoSha: huella } : q0);
   }
   const banco = [...m.values()].sort((a, b) => a.id.localeCompare(b.id));
@@ -590,10 +591,11 @@ export async function etapaPreguntas(ctx) {
   const r = await generarPreguntas({ llm: ctx.llm, articulos: arts, max, maxPorLey: ctx.maxPorLey, verificador: ctx.verificador, log: ctx.log });
   // Banco: lo nuevo + lo de antes (sin repetir; fuera lo verificado contra un texto que ya cambió) y se guarda para mañana.
   const ab = actualizarBanco({ previas, nuevas: r.preguntas, textoDe });
-  atomicWriteFile(bancoPath(ctx), JSON.stringify({ schema: 1, actualizado: ctx.ahora, preguntas: ab.banco }));
-  if (ab.obsoletas.length) ctx.log(`  banco: ${ab.obsoletas.length} preguntas retiradas porque su artículo cambió de texto`);
-  // Reparto final de posiciones (determinista, semilla = id de la pregunta) DESPUÉS de verificar.
-  out.preguntas = repartirPosiciones(ab.paraPack); out.stats = { ...r.stats, enBanco: ab.banco.length, enPack: ab.paraPack.length, retiradas: ab.obsoletas.length }; out.llm = ctx.llm.stats;
+  if (ab.obsoletas.length) ctx.log(`  banco: ${ab.obsoletas.length} preguntas retiradas (su artículo cambió de texto o el enunciado cita otra ley)`);
+  // Reparto final de posiciones (determinista, semilla = id de la pregunta) DESPUÉS de verificar. La letra asignada se guarda en el banco.
+  out.preguntas = repartirPosiciones(ab.paraPack);
+  const letra = new Map(out.preguntas.map((q) => [q.id, q.correcta]));
+  atomicWriteFile(bancoPath(ctx), JSON.stringify({ schema: 1, actualizado: ctx.ahora, preguntas: ab.banco.map((q) => (letra.has(q.id) ? { ...q, posicion: letra.get(q.id) } : q)) })); out.stats = { ...r.stats, enBanco: ab.banco.length, enPack: ab.paraPack.length, retiradas: ab.obsoletas.length }; out.llm = ctx.llm.stats;
   out.frecuenciaLeyes = Object.fromEntries(frecuencia);
   guardarEtapa(ctx, 'preguntas', out);
   ctx.log(`  preguntas: ${r.stats.verificadas} verificadas de ${r.stats.generadas} generadas; rechazadas ${r.stats.rechazadas} ${JSON.stringify(r.stats.rechazos)}${r.stats.presupuestoAgotado ? ' · PRESUPUESTO LLM AGOTADO' : ''}`);

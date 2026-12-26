@@ -83,18 +83,31 @@ export function colocarOpciones({ correcta, incorrectas, semilla }) {
 
 /**
  * REPARTO DE POSICIONES tras verificar: orden de las opciones aleatorio pero DETERMINISTA (semilla = id de la pregunta) y posición de la correcta
- * repartida por rango de hash del id → cada letra recibe n/4 ± 1 preguntas. Recalcula `correcta`. No modifica los textos de las opciones.
+ * repartida para que cada letra reciba más o menos n/4. ESTABLE (26-dic-2026): la que ya tiene `posicion` (guardada en el banco) no se mueve al
+ * añadir o retirar otras; antes, una pregunta nueva cambiaba el orden de la mitad. Las nuevas van a la letra menos usada.
+ * Sin ninguna posición guardada reparte por rango de hash del id (lo ya publicado). Recalcula `correcta`; no toca los textos.
  */
 export function repartirPosiciones(preguntas) {
+  const valida = (p) => Number.isInteger(p) && p >= 0 && p < 4;
   const orden = [...preguntas].sort((a, b) => sha1(a.id).localeCompare(sha1(b.id)) || a.id.localeCompare(b.id));
-  const rango = new Map(orden.map((q, i) => [q.id, i]));
+  const hayFijas = preguntas.some((q) => valida(q.posicion));
+  const usos = [0, 0, 0, 0];
+  for (const q of preguntas) if (valida(q.posicion)) usos[q.posicion]++;
+  const posDe = new Map();
+  orden.forEach((q, i) => {
+    if (valida(q.posicion)) { posDe.set(q.id, q.posicion); return; }
+    const p = hayFijas ? usos.indexOf(Math.min(...usos)) : i % 4;
+    usos[p] += hayFijas ? 1 : 0;
+    posDe.set(q.id, p);
+  });
   return preguntas.map((q) => {
     const correcta = q.opciones[q.correcta];
     const otras = barajar(q.opciones.filter((_, i) => i !== q.correcta), q.id);
-    const pos = rango.get(q.id) % 4;
+    const pos = posDe.get(q.id);
     const opciones = []; let j = 0;
     for (let i = 0; i < 4; i++) opciones.push(i === pos ? correcta : otras[j++]);
-    return { ...q, opciones, correcta: pos };
+    const { posicion, ...resto } = q;
+    return { ...resto, opciones, correcta: pos };
   });
 }
 
@@ -156,6 +169,7 @@ export function comprobarGenerada(raw, art) {
   if (new Set(todas.map(norm)).size !== 4) return { ok: false, motivo: 'opciones_duplicadas' };
   if (todas.some((x) => ORACION_BASURA.test(x))) return { ok: false, motivo: 'opcion_comodin' };
   if (RE_CONTEXTO.test(enun)) return { ok: false, motivo: 'enunciado_dependiente_del_contexto' };
+  if (citaOtraLey({ enunciado: enun, ley: art.ley, articulo: art.articulo })) return { ok: false, motivo: 'cita_otra_ley' };
   const calidad = reglasDeCalidad({ enunciado: enun, correcta: corr, incorrectas: inc });
   if (calidad) return { ok: false, motivo: calidad };
   // (c) la justificación cita el artículo y un fragmento literal
@@ -166,6 +180,17 @@ export function comprobarGenerada(raw, art) {
   const buena = citas.find((c) => palabras(c).length >= 6 && base.includes(norm(c)));
   if (!buena) return { ok: false, motivo: citas.length ? 'cita_no_literal' : 'sin_cita_literal' };
   return { ok: true, pregunta: { enunciado: enun, correcta: corr, incorrectas: inc, justificacion: just, cita: buena } };
+}
+
+/**
+ * ¿El enunciado atribuye el artículo a OTRA ley que la de su fuente? («art. 66 de la Ley 39/2015» cuando es el art. 66 del TREBEP, RDL 5/2015).
+ * La misma regla está en la app (ai/opoai-packs.js · citaOtraLey), que tampoco las admite (26-dic-2026).
+ */
+export function citaOtraLey({ enunciado, ley, articulo }) {
+  const fn = String(ley || '').match(/(\d{1,4})\s*\/\s*(\d{4})/);
+  if (!fn) return false;
+  const m = String(enunciado || '').match(/\bart(?:[ií]culo|icle|\.)\s*(\d+)[^.;:]{0,20}?\bde(?:\s+la)?\s+(?:ley|llei)(?:\s+org[aáà]nica)?\s+(\d{1,4})\s*\/\s*(\d{4})/i);
+  return !!(m && parseInt(articulo, 10) === +m[1] && (+m[2] !== +fn[1] || +m[3] !== +fn[2]));
 }
 
 /** Cifras de un texto (dígitos o palabras ≥ 2: «dos», «quince», «treinta»…; «un/una» no cuentan) como números. */
